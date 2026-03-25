@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIR+ Project</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --border: #e5e7eb;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 260px);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 72px 0 32px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 40px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 900px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    section {
+      padding: 22px 0;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.65rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .pillar {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      background: #fcfdff;
+    }
+
+    .pillar-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pillar h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .pillar p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .highlight-box {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    ul.clean {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    ul.clean li { margin-bottom: 10px; }
+
+    footer {
+      padding: 30px 0 60px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .section-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">NIR+</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#pillars">Research pillars</a>
+        <a href="#impact">Impact</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="eyebrow">University Project</div>
+        <h1>Near InfraRed Photon management for transparent LUminescent Spectral conversion technologies (NIR+)</h1>
+        <p>
+          NIR+ develops a new generation of visibly transparent photovoltaic concepts for sustainable energy harvesting,
+          focusing on efficient near-infrared photon conversion within modular transparent luminescent devices.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">Discover the project</a>
+          <a class="button" href="#contact">Add your contact details</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-card">
+          <h2>About the project</h2>
+          <p class="lead">
+            In the context of sustainable and autonomous energy production, visibly transparent photovoltaics (TPVs)
+            offer major opportunities for integration into building facades and windows, allowing sunlight harvesting
+            with minimal impact on aesthetics.
+          </p>
+          <p>
+            NIR+ addresses the current challenges that limit the competitiveness of TPVs, including the trade-off between
+            visible transparency and device efficiency, the need to reduce device complexity for large-scale manufacturing,
+            and the importance of robust photon management under realistic urban lighting conditions where light is often
+            reflected, diffused, and incident at variable angles.
+          </p>
+          <p>
+            The project proposes a new strategy for harvesting and converting near-infrared (NIR) photons within a single,
+            efficient, and modular TPV device for autonomous luminescent light-to-electricity production.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pillars">
+      <div class="container">
+        <div class="section-card">
+          <h2>Research pillars</h2>
+          <div class="grid">
+            <div class="pillar">
+              <div class="pillar-number">1</div>
+              <h3>Materials design, development and engineering</h3>
+              <p>
+                Development of a library of new NIR-active aggregation-induced emitters and their integration into
+                tailored polymer-based optical lightguides for photon harvesting, luminescence trapping, and light transport.
+              </p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-number">2</div>
+              <h3>Materials modeling and advanced characterization</h3>
+              <p>
+                Design of robust ab-initio and multi-level computational protocols to guide material development and
+                describe the structure, electronic behavior, and optical properties of the new NIR-active systems.
+              </p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-number">3</div>
+              <h3>Device integration, testing and validation</h3>
+              <p>
+                Optimization of photon propagation, confinement, and distribution in luminescent systems through optical
+                modeling, supporting proof-of-concept visibly transparent lab-scale devices operating in the NIR region.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <div class="section-card two-col">
+          <div>
+            <h2>Scientific vision and impact</h2>
+            <p>
+              NIR+ aims to bridge current scientific and technological gaps preventing transparent photovoltaics from being
+              successfully employed as next-generation sustainable energy devices.
+            </p>
+            <p>
+              By combining chemistry, materials science, physics, optics, and device engineering, the project advances
+              fundamental knowledge while building the basis for scalable, architecturally integrated solar technologies.
+            </p>
+            <p>
+              The expected outcome is a new class of modular, efficient, and visibly transparent luminescent spectral
+              conversion devices capable of operating effectively in realistic built environments.
+            </p>
+          </div>
+          <div class="highlight-box">
+            <h2 style="font-size:1.2rem; margin-bottom:10px;">Key goals</h2>
+            <ul class="clean">
+              <li>Maximize NIR photon harvesting while preserving visible transparency.</li>
+              <li>Reduce device complexity to support manufacturability and scale-up.</li>
+              <li>Improve performance under urban illumination and variable incident angles.</li>
+              <li>Demonstrate integrated transparent luminescent spectral conversion devices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-card">
+          <h2>Contact</h2>
+          <p class="lead">
+            Add here the principal investigator, university, department, email address, and links to publications, reports, or project updates.
+          </p>
+          <p>
+            Example: <strong>Principal Investigator:</strong> Your Name<br>
+            <strong>Institution:</strong> Your University<br>
+            <strong>Email:</strong> your.email@university.edu
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>NIR+</strong> • Project website template</p>
+      <p>This page can be published for free using GitHub Pages, Netlify, or Cloudflare Pages.</p>
+    </div>
+  </footer>
+</body>
+</html>
